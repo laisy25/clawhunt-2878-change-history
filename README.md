@@ -39,7 +39,7 @@ scripts/run_evidence.ps1    一键重跑三份证据
 scripts/demo_http.py        真实 uvicorn 的 HTTP 演示
 scripts/inspect_schema.py   打印迁移产物（列/索引/触发器/CHECK/ACL）
 scripts/harden_append_only.sql  DBA 收口应用角色权限的脚本
-evidence/                   pytest.log / migration_cycle.log / http_demo.log
+evidence/                   pytest.log / migration_cycle.log / http_demo.log / append_only_acl.log
 ```
 
 ## 快速开始

@@ -1,0 +1,14 @@
+# 应用角色权限收口脚本实跑（scripts/harden_append_only.sql）
+# 命令: psql -v ON_ERROR_STOP=1 -f scripts/harden_append_only.sql
+DO
+GRANT
+GRANT
+REVOKE
+GRANT
+REVOKE
+ can_select | can_insert | can_update | can_delete | can_truncate 
+------------+------------+------------+------------+--------------
+ t          | t          | f          | f          | f
+(1 row)
+
+EXITCODE=0
