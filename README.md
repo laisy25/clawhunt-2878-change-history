@@ -1,5 +1,7 @@
 # CRM 通用变更历史（S2-CRM-041）
 
+[![ci](https://github.com/laisy25/clawhunt-2878-change-history/actions/workflows/ci.yml/badge.svg)](https://github.com/laisy25/clawhunt-2878-change-history/actions/workflows/ci.yml)
+
 给 CRM 建一张只追加的变更历史表 `crm_change_log`，配一个按「对象注册表」计算差异的写入函数
 `crm/history/recorder.py::record_change`，先把企业（company）接进来，并提供带游标分页的历史查询接口
 `GET /api/crm/companies/{id}/history`。其余 7 类对象（contact / membership / interaction / lead /
