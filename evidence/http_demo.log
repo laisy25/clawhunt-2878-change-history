@@ -1,5 +1,5 @@
 ﻿# HTTP 演示实跑（由 scripts/run_evidence.ps1 生成）
-时间: 2026-12-13T21:48:29.7909390+08:00
+时间: 2026-12-13T21:53:11.7706647+08:00
 数据库: postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878
 解释器: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe
 # 命令：python scripts/demo_http.py --reset
@@ -12,122 +12,122 @@ INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
 ==============================================================================
 CRM 通用变更历史 · HTTP 演示
-时间：2026-12-13T21:48:32+08:00
+时间：2026-12-13T21:53:15+08:00
 数据库：PostgreSQL 16.9 / clawhunt_2878
-服务：uvicorn http://127.0.0.1:57812（仅回环地址，演示用）
+服务：uvicorn http://127.0.0.1:61422（仅回环地址，演示用）
 ==============================================================================
 
 0) 准备数据：建 A/B 两家企业 → 改 A 名称 → A 健康度 60→65（抖动，不记） → 65→78（记录）
 
 [建企业A] POST /api/crm/companies
   -> 201 application/json
-  X-Request-Id: f5c1a6eb6a7949499b42e56159375ff6
-  data={"id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业A", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 60, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T13:48:33.017078+00:00", "updated_at": "2026-12-13T13:48:33.017084+00:00", "deleted_at": null}
+  X-Request-Id: 91024858958d44d7b7724d0d682b6d6e
+  data={"id": "2ad21da8-281a-4682-9abb-cab3af232299", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业A", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 60, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T13:53:15.317838+00:00", "updated_at": "2026-12-13T13:53:15.317847+00:00", "deleted_at": null}
 
 [建企业B] POST /api/crm/companies
   -> 201 application/json
-  X-Request-Id: e6149c444b3949c8be1a78e5a3b87711
-  data={"id": "ca4ba54e-c12e-4932-9e2e-6d3db172f46e", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业B", "short_name": "B", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 55, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T13:48:33.038965+00:00", "updated_at": "2026-12-13T13:48:33.038969+00:00", "deleted_at": null}
+  X-Request-Id: 8220b1df6e9e461db4fc61781b4cbe08
+  data={"id": "2463818e-2317-43d4-b585-3e90714e0c78", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业B", "short_name": "B", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 55, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T13:53:15.347745+00:00", "updated_at": "2026-12-13T13:53:15.347748+00:00", "deleted_at": null}
 
-[只改 name] PATCH /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba
+[只改 name] PATCH /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299
   -> 200 application/json
-  X-Request-Id: ff150dfa77de47358d8aa0a5dc050bd5
-  data={"id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 60, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:48:33.017078+08:00", "updated_at": "2026-12-13T13:48:33.055160+00:00", "deleted_at": null}
+  X-Request-Id: 33bde4c1a7d8473fa6cf6d58e62c9804
+  data={"id": "2ad21da8-281a-4682-9abb-cab3af232299", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 60, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:53:15.317838+08:00", "updated_at": "2026-12-13T13:53:15.365988+00:00", "deleted_at": null}
 
-[健康度 60→65（不记录）] PATCH /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba
+[健康度 60→65（不记录）] PATCH /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299
   -> 200 application/json
-  X-Request-Id: 2c317528c3b64bf1ab467b0103002e39
-  data={"id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 65, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:48:33.017078+08:00", "updated_at": "2026-12-13T13:48:33.064043+00:00", "deleted_at": null}
+  X-Request-Id: 6e353a1672ea44209626cd954ea62870
+  data={"id": "2ad21da8-281a-4682-9abb-cab3af232299", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 65, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:53:15.317838+08:00", "updated_at": "2026-12-13T13:53:15.374000+00:00", "deleted_at": null}
 
-[健康度 65→78（记录）] PATCH /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba
+[健康度 65→78（记录）] PATCH /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299
   -> 200 application/json
-  X-Request-Id: 65fab8e6928d442a824d7145ae754d0f
-  data={"id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 78, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:48:33.017078+08:00", "updated_at": "2026-12-13T13:48:33.071001+00:00", "deleted_at": null}
+  X-Request-Id: 09bcbfbd0c1f4950aa48db166fd44351
+  data={"id": "2ad21da8-281a-4682-9abb-cab3af232299", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 78, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:53:15.317838+08:00", "updated_at": "2026-12-13T13:53:15.381162+00:00", "deleted_at": null}
 
-[生命周期流转] POST /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/status
+[生命周期流转] POST /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/status
   -> 200 application/json
-  X-Request-Id: 36ddd367358f4817a1dba806322c45b1
-  data={"id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "active", "owner_user_id": null, "staff_size": null, "health_score": 78, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:48:33.017078+08:00", "updated_at": "2026-12-13T13:48:33.078582+00:00", "deleted_at": null}
+  X-Request-Id: e75d8493914346f3b3d55c015259ad52
+  data={"id": "2ad21da8-281a-4682-9abb-cab3af232299", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业A（更名）", "short_name": "A", "uscc": null, "industry_code": null, "lifecycle_status": "active", "owner_user_id": null, "staff_size": null, "health_score": 78, "merged_into_id": null, "merged_at": null, "created_at": "2026-12-13T21:53:15.317838+08:00", "updated_at": "2026-12-13T13:53:15.388831+00:00", "deleted_at": null}
 
-[B 并入 A] POST /api/crm/companies/ca4ba54e-c12e-4932-9e2e-6d3db172f46e/merge
+[B 并入 A] POST /api/crm/companies/2463818e-2317-43d4-b585-3e90714e0c78/merge
   -> 200 application/json
-  X-Request-Id: f57e3a63e15049d5b3c89df80e6e23fd
-  data={"operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da", "source": {"id": "ca4ba54e-c12e-4932-9e2e-6d3db172f46e", "org_id": "f8b31451-e21d-47a9-9b71-b3b1421973aa", "site_id": "0a148207-4aea-44b1-a756-5559445a66d7", "name": "演示企业B", "short_name": "B", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 55, "merged_into_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "merged_at": "2026-12-13T13:48:33.085965+00:00", "created_at": "2026-12-13T21:48:33.038965+08:00", "updated_at": "2026-12-13T13:48:33.086944+00:00", "deleted_a
-  operation_id（两条 merge 历史共用）= 6ccbcb13-6fc6-4325-8381-3d941fb792da
+  X-Request-Id: cfb8749017654584ae987173a776aca6
+  data={"operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440", "source": {"id": "2463818e-2317-43d4-b585-3e90714e0c78", "org_id": "6a145291-a57b-4cd4-99ee-ff04f8777c35", "site_id": "2699e2ba-3efc-4aa1-ab85-64e6042318d7", "name": "演示企业B", "short_name": "B", "uscc": null, "industry_code": null, "lifecycle_status": "prospect", "owner_user_id": null, "staff_size": null, "health_score": 55, "merged_into_id": "2ad21da8-281a-4682-9abb-cab3af232299", "merged_at": "2026-12-13T13:53:15.396447+00:00", "created_at": "2026-12-13T21:53:15.347745+08:00", "updated_at": "2026-12-13T13:53:15.396966+00:00", "deleted_a
+  operation_id（两条 merge 历史共用）= 0f660557-e860-4d9c-9c62-657cef7e0440
 
 1) 默认翻页（limit 默认 20）
 
-[默认翻页] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history
+[默认翻页] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history
   -> 200 application/json
-  X-Request-Id: d0cae00040a74033b556621414679025
+  X-Request-Id: 1ba04c5d8e1d4b3ebec069581a437854
   items=5 limit=20 has_more=False next_cursor=None
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "f57e3a63e15049d5b3c89df80e6e23fd", "operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da"}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "36ddd367358f4817a1dba806322c45b1", "operation_id": null}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "65fab8e6928d442a824d7145ae754d0f", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "cfb8749017654584ae987173a776aca6", "operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440"}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "e75d8493914346f3b3d55c015259ad52", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "09bcbfbd0c1f4950aa48db166fd44351", "operation_id": null}
   确认没有 60→65 的历史行：是
 
 2) 游标翻页（limit=2，连续两页）
 
-[第 1 页] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?limit=2
+[第 1 页] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?limit=2
   -> 200 application/json
-  X-Request-Id: a8ba0d67be49491ba5ecc0e2d596892d
+  X-Request-Id: 659d7553d0dd4cbba6e8dfd0e7a32162
   items=2 limit=2 has_more=True next_cursor=有
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "f57e3a63e15049d5b3c89df80e6e23fd", "operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da"}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "36ddd367358f4817a1dba806322c45b1", "operation_id": null}
-  next_cursor=WyIyMDI2LTEyLTEzVDIxOjQ4OjMzLjA4MDAzNyswODowMCIsIjU0Y2U4Y2UxLWJkM2ItNDkzYS05MjViLWU4NDU0ZDk0ZmRlZCJd
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "cfb8749017654584ae987173a776aca6", "operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440"}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "e75d8493914346f3b3d55c015259ad52", "operation_id": null}
+  next_cursor=WyIyMDI2LTEyLTEzVDIxOjUzOjE1LjM5MDAxNyswODowMCIsIjQ1NWRkM2I4LTY4M2QtNDYxNC05NTg3LTdkM2QxYWI5YTA4YyJd
 
-[第 2 页（跟随游标）] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?limit=2&cursor=WyIyMDI2LTEyLTEzVDIxOjQ4OjMzLjA4MDAzNyswODowMCIsIjU0Y2U4Y2UxLWJkM2ItNDkzYS05MjViLWU4NDU0ZDk0ZmRlZCJd
+[第 2 页（跟随游标）] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?limit=2&cursor=WyIyMDI2LTEyLTEzVDIxOjUzOjE1LjM5MDAxNyswODowMCIsIjQ1NWRkM2I4LTY4M2QtNDYxNC05NTg3LTdkM2QxYWI5YTA4YyJd
   -> 200 application/json
-  X-Request-Id: b477810e234d4a5ab7813dd52259d3d0
+  X-Request-Id: 7d1a00fe530b405a8d08064837bd3535
   items=2 limit=2 has_more=True next_cursor=有
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "65fab8e6928d442a824d7145ae754d0f", "operation_id": null}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "update", "changes": {"name": {"new": "演示企业A（更名）", "old": "演示企业A"}}, "actor_type": "user", "request_id": "ff150dfa77de47358d8aa0a5dc050bd5", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "09bcbfbd0c1f4950aa48db166fd44351", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "update", "changes": {"name": {"new": "演示企业A（更名）", "old": "演示企业A"}}, "actor_type": "user", "request_id": "33bde4c1a7d8473fa6cf6d58e62c9804", "operation_id": null}
 
 3) include_merged：把已并入的 B 的历史一起返回
 
-[include_merged=false] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?include_merged=false
+[include_merged=false] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?include_merged=false
   -> 200 application/json
-  X-Request-Id: c3ec2703b11a4e3eaa3fee163ca19b4d
+  X-Request-Id: bfbdfe8b862545a39464389d490668de
   items=5 limit=20 has_more=False next_cursor=None
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "f57e3a63e15049d5b3c89df80e6e23fd", "operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da"}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "36ddd367358f4817a1dba806322c45b1", "operation_id": null}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "65fab8e6928d442a824d7145ae754d0f", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "cfb8749017654584ae987173a776aca6", "operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440"}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "e75d8493914346f3b3d55c015259ad52", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "update", "changes": {"health_score": {"new": 78, "old": 65}}, "actor_type": "user", "request_id": "09bcbfbd0c1f4950aa48db166fd44351", "operation_id": null}
 
-[include_merged=true] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?include_merged=true
+[include_merged=true] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?include_merged=true
   -> 200 application/json
-  X-Request-Id: b6270978d4844a138f12aea89447c1da
+  X-Request-Id: 383114cb84e04ab98731d0531d7f9242
   items=7 limit=20 has_more=False next_cursor=None
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "f57e3a63e15049d5b3c89df80e6e23fd", "operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da"}
-   - {"object_id": "ca4ba54e-c12e-4932-9e2e-6d3db172f46e", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "f57e3a63e15049d5b3c89df80e6e23fd", "operation_id": "6ccbcb13-6fc6-4325-8381-3d941fb792da"}
-   - {"object_id": "6ae54429-5c96-4dde-a7a9-118e7a2ca8ba", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "36ddd367358f4817a1dba806322c45b1", "operation_id": null}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "cfb8749017654584ae987173a776aca6", "operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440"}
+   - {"object_id": "2463818e-2317-43d4-b585-3e90714e0c78", "action": "merge", "changes": {}, "actor_type": "user", "request_id": "cfb8749017654584ae987173a776aca6", "operation_id": "0f660557-e860-4d9c-9c62-657cef7e0440"}
+   - {"object_id": "2ad21da8-281a-4682-9abb-cab3af232299", "action": "status_change", "changes": {"lifecycle_status": {"new": "active", "old": "prospect"}}, "actor_type": "user", "request_id": "e75d8493914346f3b3d55c015259ad52", "operation_id": null}
 
 4) 故障注入：历史已写入、业务未提交时失败 → 接口 500，库里没有新历史
 
-[注入失败] PATCH /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba
+[注入失败] PATCH /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299
   -> 500 application/json
-  X-Request-Id: 30c77553d75640a2adf82cbbf252ffbe
+  X-Request-Id: 5329d87803c3483d81ef6ac0a7bd62a9
   error={"code": "SIMULATED_FAILURE", "message": "注入的业务失败：历史与业务必须一起回滚"}
   历史条数 before=5 after=5；企业名='演示企业A（更名）'
 
 5) 权限 / 参数错误（统一信封）
 
-[缺少 crm.company.read] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history
+[缺少 crm.company.read] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history
   -> 403 application/json
-  X-Request-Id: 6fd58c44e1ec4b01a9d87931fc191d83
+  X-Request-Id: ec4463d8ef6745f2943477ceaaa8d541
   error={"code": "FORBIDDEN", "message": "缺少权限 crm.company.read"}
 
-[无身份] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history
+[无身份] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history
   -> 401
   error={"code": "UNAUTHENTICATED", "message": "缺少 X-User-Id"}
 
-[limit 超过 100] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?limit=101
+[limit 超过 100] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?limit=101
   -> 422 application/json
-  X-Request-Id: cd3e1f1610e5408bb0c681bcac18f02a
+  X-Request-Id: 61851ae78f3b44f7a85b6f709fa487b6
   error={"code": "VALIDATION_ERROR", "message": "limit 必须在 1 到 100 之间"}
 
-[非法游标] GET /api/crm/companies/6ae54429-5c96-4dde-a7a9-118e7a2ca8ba/history?cursor=broken
+[非法游标] GET /api/crm/companies/2ad21da8-281a-4682-9abb-cab3af232299/history?cursor=broken
   -> 422 application/json
-  X-Request-Id: 83ff0e5ff90e4e6b8aa3a6daeb8e0ee1
+  X-Request-Id: 4d6d3b5ab30a46e4bd9cd811d911bdab
   error={"code": "CURSOR_INVALID", "message": "分页游标无效"}
 
 6) 直接 UPDATE 历史表：被触发器拒绝（与测试同一防线）

@@ -1,5 +1,5 @@
 ﻿# Alembic 迁移三步实跑（由 scripts/run_evidence.ps1 生成）
-时间: 2026-12-13T21:48:14.4276142+08:00
+时间: 2026-12-13T21:52:55.0575452+08:00
 数据库: postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878
 解释器: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe
 # 步骤：归零 -> upgrade head -> 结构快照 -> downgrade base -> 结构快照 -> upgrade head -> 结构快照

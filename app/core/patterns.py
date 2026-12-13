@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import base64
 import json
-from datetime import datetime
 from typing import Any
 
 from .envelope import AppError
@@ -58,7 +57,3 @@ def mask_name(raw: Any) -> str | None:
     if len(text) == 1:
         return text
     return text[0] + "*" * (len(text) - 1)
-
-
-def iso_utc(value: datetime) -> str:
-    return value.astimezone().isoformat()

@@ -1,5 +1,5 @@
 ﻿# pytest 原始输出（由 scripts/run_evidence.ps1 生成）
-时间: 2026-12-13T21:48:05.0680367+08:00
+时间: 2026-12-13T21:52:46.3438540+08:00
 数据库: postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878
 解释器: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe
 PowerShell: 5.1.26100.10248
@@ -41,5 +41,5 @@ tests\test_schema_migration.py ......                                    [100%]
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 56 passed, 2 warnings in 5.15s ========================
+======================= 56 passed, 2 warnings in 4.58s ========================
 EXITCODE=0

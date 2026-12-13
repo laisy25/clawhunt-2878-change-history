@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import ForeignKey, Integer, String, Uuid
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, TimestampMixin
@@ -26,7 +26,7 @@ class Company(Base, TimestampMixin):
     merged_into_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("crm_company.id", ondelete="RESTRICT"), nullable=True, index=True
     )
-    merged_at: Mapped[datetime | None] = mapped_column(nullable=True)
+    merged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     def __repr__(self) -> str:  # pragma: no cover - 便于调试输出
         return f"<Company {self.id} {self.name!r} status={self.lifecycle_status}>"
