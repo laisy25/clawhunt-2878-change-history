@@ -199,7 +199,7 @@ CHECK 约束同时把 `object_type / action / actor_type` 的取值锁死在枚�
       "created_at": "2026-12-13T13:41:58.245985+00:00"
     }
   ],
-  "next_cursor": "WyJ...",
+  "next_cursor": "WyI...",
   "has_more": true
 }
 ```
