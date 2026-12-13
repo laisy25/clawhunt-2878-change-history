@@ -1,0 +1,166 @@
+﻿# Alembic 迁移三步实跑（由 scripts/run_evidence.ps1 生成）
+时间: 2026-12-13T21:48:14.4276142+08:00
+数据库: postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878
+解释器: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe
+# 步骤：归零 -> upgrade head -> 结构快照 -> downgrade base -> 结构快照 -> upgrade head -> 结构快照
+
+
+### 0) 归零 alembic downgrade base
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261213_0001 -> , crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
+EXITCODE=0
+
+### 0) 归零后的结构快照（crm_change_log 应为不存在）
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" scripts/inspect_schema.py
+== 连接 ==
+PostgreSQL 16.9
+当前数据库: clawhunt_2878
+当前账号: postgres
+alembic_version: (空)
+
+== 表 crm_change_log ==
+存在: False
+
+== 表 crm_company ==
+存在: False
+
+触发器函数 crm_change_log_reject_mutation: 不存在
+EXITCODE=0
+
+### 1) alembic upgrade head
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
+EXITCODE=0
+
+### 1) upgrade 后的结构快照（列/索引/触发器/CHECK）
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" scripts/inspect_schema.py
+== 连接 ==
+PostgreSQL 16.9
+当前数据库: clawhunt_2878
+当前账号: postgres
+alembic_version: 20261213_0001
+
+== 表 crm_change_log ==
+存在: True
+列数: 13
+  - id: uuid NOT NULL
+  - org_id: uuid NOT NULL
+  - site_id: uuid
+  - object_type: character varying NOT NULL
+  - object_id: uuid NOT NULL
+  - action: character varying NOT NULL
+  - changes: jsonb NOT NULL
+  - actor_id: uuid
+  - actor_type: character varying NOT NULL
+  - request_id: character varying
+  - operation_id: uuid
+  - reason: text
+  - created_at: timestamp with time zone NOT NULL
+索引:
+  - crm_change_log_pkey: btree (id)
+  - ix_crm_change_log_object_time: btree (org_id, object_type, object_id, created_at DESC)
+  - ix_crm_change_log_operation_id: btree (operation_id)
+触发器 (3):
+  - trg_crm_change_log_no_delete: CREATE TRIGGER trg_crm_change_log_no_delete BEFORE DELETE ON crm_change_log
+  - trg_crm_change_log_no_truncate: CREATE TRIGGER trg_crm_change_log_no_truncate BEFORE TRUNCATE ON crm_change_log
+  - trg_crm_change_log_no_update: CREATE TRIGGER trg_crm_change_log_no_update BEFORE UPDATE ON crm_change_log
+CHECK 约束: ck_crm_change_log_action, ck_crm_change_log_actor_type, ck_crm_change_log_changes_is_object, ck_crm_change_log_object_type
+当前账号表权限: SELECT=True INSERT=True UPDATE=True DELETE=True TRUNCATE=True
+历史行数: 0
+
+== 表 crm_company ==
+存在: True
+企业数: 0
+
+触发器函数 crm_change_log_reject_mutation: 存在
+EXITCODE=0
+
+### 2) alembic downgrade base
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261213_0001 -> , crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
+EXITCODE=0
+
+### 2) downgrade 后的结构快照（应为不存在）
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" scripts/inspect_schema.py
+== 连接 ==
+PostgreSQL 16.9
+当前数据库: clawhunt_2878
+当前账号: postgres
+alembic_version: (空)
+
+== 表 crm_change_log ==
+存在: False
+
+== 表 crm_company ==
+存在: False
+
+触发器函数 crm_change_log_reject_mutation: 不存在
+EXITCODE=0
+
+### 3) 再次 alembic upgrade head
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
+EXITCODE=0
+
+### 3) 再次 upgrade 后的结构快照
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" scripts/inspect_schema.py
+== 连接 ==
+PostgreSQL 16.9
+当前数据库: clawhunt_2878
+当前账号: postgres
+alembic_version: 20261213_0001
+
+== 表 crm_change_log ==
+存在: True
+列数: 13
+  - id: uuid NOT NULL
+  - org_id: uuid NOT NULL
+  - site_id: uuid
+  - object_type: character varying NOT NULL
+  - object_id: uuid NOT NULL
+  - action: character varying NOT NULL
+  - changes: jsonb NOT NULL
+  - actor_id: uuid
+  - actor_type: character varying NOT NULL
+  - request_id: character varying
+  - operation_id: uuid
+  - reason: text
+  - created_at: timestamp with time zone NOT NULL
+索引:
+  - crm_change_log_pkey: btree (id)
+  - ix_crm_change_log_object_time: btree (org_id, object_type, object_id, created_at DESC)
+  - ix_crm_change_log_operation_id: btree (operation_id)
+触发器 (3):
+  - trg_crm_change_log_no_delete: CREATE TRIGGER trg_crm_change_log_no_delete BEFORE DELETE ON crm_change_log
+  - trg_crm_change_log_no_truncate: CREATE TRIGGER trg_crm_change_log_no_truncate BEFORE TRUNCATE ON crm_change_log
+  - trg_crm_change_log_no_update: CREATE TRIGGER trg_crm_change_log_no_update BEFORE UPDATE ON crm_change_log
+CHECK 约束: ck_crm_change_log_action, ck_crm_change_log_actor_type, ck_crm_change_log_changes_is_object, ck_crm_change_log_object_type
+当前账号表权限: SELECT=True INSERT=True UPDATE=True DELETE=True TRUNCATE=True
+历史行数: 0
+
+== 表 crm_company ==
+存在: True
+企业数: 0
+
+触发器函数 crm_change_log_reject_mutation: 存在
+EXITCODE=0
+
+### 4) alembic current
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic current
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+20261213_0001 (head)
+EXITCODE=0
+
+### 4) alembic heads
+命令: "C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2878\.venv\Scripts\python.exe" -m alembic heads
+20261213_0001 (head)
+EXITCODE=0

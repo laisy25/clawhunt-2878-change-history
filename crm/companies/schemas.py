@@ -1,0 +1,44 @@
+"""企业接口的请求体（响应统一走 envelope，不单独定义响应模型）。"""
+from __future__ import annotations
+
+import uuid
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class _Base(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class CompanyCreate(_Base):
+    name: str = Field(min_length=1, max_length=200)
+    short_name: str | None = Field(default=None, max_length=100)
+    uscc: str | None = Field(default=None, max_length=18)
+    industry_code: str | None = Field(default=None, max_length=20)
+    lifecycle_status: str | None = Field(default=None, max_length=32)
+    owner_user_id: uuid.UUID | None = None
+    staff_size: int | None = Field(default=None, ge=0, le=1_000_000)
+    health_score: int | None = Field(default=None, ge=0, le=100)
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class CompanyUpdate(_Base):
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    short_name: str | None = Field(default=None, max_length=100)
+    uscc: str | None = Field(default=None, max_length=18)
+    industry_code: str | None = Field(default=None, max_length=20)
+    lifecycle_status: str | None = Field(default=None, max_length=32)
+    owner_user_id: uuid.UUID | None = None
+    staff_size: int | None = Field(default=None, ge=0, le=1_000_000)
+    health_score: int | None = Field(default=None, ge=0, le=100)
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class CompanyStatusChange(_Base):
+    lifecycle_status: str = Field(min_length=1, max_length=32)
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class CompanyMerge(_Base):
+    target_company_id: uuid.UUID
+    reason: str | None = Field(default=None, max_length=500)
