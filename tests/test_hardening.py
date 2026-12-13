@@ -73,6 +73,22 @@ def test_patch_explicit_null_lifecycle_status_is_422(client, headers) -> None:
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
+def test_patch_whitespace_only_name_is_422(client, headers) -> None:
+    """Create 已拒绝全空白 name；Update 也必须拒绝，不能把 '   ' 写进主档。"""
+    company = _create(client, headers, name="空白名称回归企业")
+
+    response = client.patch(
+        f"/api/crm/companies/{company['id']}",
+        json={"name": "   "},
+        headers=headers,
+    )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    detail = client.get(f"/api/crm/companies/{company['id']}", headers=headers).json()["data"]
+    assert detail["name"] == "空白名称回归企业"
+
+
 def test_unexpected_exception_returns_envelope(client, headers, monkeypatch) -> None:
     """未预期异常也要走统一信封，不能是纯文本 Internal Server Error。"""
     import crm.companies.api as api_module

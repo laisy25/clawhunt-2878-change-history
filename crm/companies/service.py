@@ -88,8 +88,14 @@ def update_company(
 ) -> Company:
     before = _snapshot(company)
     for field, value in payload.items():
-        if field in COMPANY_FIELDS:
-            setattr(company, field, value)
+        if field not in COMPANY_FIELDS:
+            continue
+        if field == "name":
+            # create 走的是 _strip；update 也必须拒绝全空白，否则会把 "   " 写进主档。
+            value = str(value).strip() if value is not None else ""
+            if not value:
+                raise AppError("VALIDATION_ERROR", "name 不能为空", 422)
+        setattr(company, field, value)
     company.updated_at = datetime.now(timezone.utc)
     session.flush()
     record_change(
@@ -139,6 +145,9 @@ def restore_company(
     principal: Principal,
     reason: str | None = None,
 ) -> Company:
+    if company.merged_into_id is not None:
+        # merge 用 deleted_at 表达「已并入」；恢复它会把 merged_into_id 留在主档上，状态自相矛盾。
+        raise AppError("INVALID_STATE", "企业已并入其他企业，不能恢复", 409)
     if company.deleted_at is None:
         raise AppError("INVALID_STATE", "企业未删除，无需恢复", 409)
     before = _snapshot(company)
@@ -200,6 +209,9 @@ def merge_company(
         raise AppError("COMPANY_MERGE_SELF", "不能把企业并入自身", 409)
     if source.merged_into_id is not None:
         raise AppError("COMPANY_ALREADY_MERGED", "源企业已并入其他企业", 409)
+    if source.deleted_at is not None:
+        # 先删除再合并会留下「已删除 + 有合并血缘」的混合态，且 restore 无法还原。
+        raise AppError("INVALID_STATE", "源企业已删除，不能合并", 409)
     if target.merged_into_id is not None or target.deleted_at is not None:
         raise AppError("COMPANY_MERGE_TARGET_INVALID", "目标企业不可作为存续方", 409)
 

@@ -1,4 +1,5 @@
-﻿# 一键重新生成 evidence/ 下的三份实跑记录（pytest / 迁移三步 / HTTP 演示）。
+﻿# 一键重新生成 evidence/ 下的三份主证据（pytest / 迁移三步 / HTTP 演示）。
+# 应用角色 ACL 自检由 scripts/harden_append_only.sql 单独生成（见 README「只追加与防篡改」）。
 # 用法：
 #   $env:DATABASE_URL = "postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878"
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_evidence.ps1

@@ -50,3 +50,34 @@ def test_request_id_header_is_echoed_and_stored(client, headers) -> None:
 def test_generated_request_id_is_present(client, headers) -> None:
     response = client.get("/health", headers=headers)
     assert response.headers["X-Request-Id"]
+
+
+def test_long_request_id_is_truncated_instead_of_500(client, headers) -> None:
+    """X-Request-Id 超过 request_id 列宽（64）时截断，不能让写接口 500。"""
+    long_id = "req-" + "x" * 100
+
+    response = client.post(
+        "/api/crm/companies",
+        json={"name": "长请求链路企业"},
+        headers={**headers, "X-Request-Id": long_id},
+    )
+    assert response.status_code == 201, response.text
+    assert response.headers["X-Request-Id"] == long_id[:64]
+
+    company_id = response.json()["data"]["id"]
+    history = client.get(f"/api/crm/companies/{company_id}/history", headers=headers).json()
+    assert history["data"]["items"][0]["request_id"] == long_id[:64]
+
+
+def test_request_id_at_column_limit_is_preserved(client, headers) -> None:
+    request_id = "r" * 64
+    response = client.post(
+        "/api/crm/companies",
+        json={"name": "请求链路边界企业"},
+        headers={**headers, "X-Request-Id": request_id},
+    )
+    assert response.status_code == 201, response.text
+    assert response.headers["X-Request-Id"] == request_id
+    company_id = response.json()["data"]["id"]
+    history = client.get(f"/api/crm/companies/{company_id}/history", headers=headers).json()
+    assert history["data"]["items"][0]["request_id"] == request_id

@@ -19,6 +19,7 @@ from typing import Annotated
 
 from fastapi import Depends, Header
 
+from app.core.context import normalize_request_id
 from app.core.envelope import AppError
 from crm.models.enums import ActorType
 
@@ -76,7 +77,7 @@ def get_principal(
         site_id=_parse_uuid(x_site_id, "X-Site-Id"),
         permissions=permissions,
         actor_type=actor_type,
-        request_id=(x_request_id or "").strip() or None,
+        request_id=normalize_request_id(x_request_id),
     )
 
 

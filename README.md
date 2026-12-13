@@ -34,8 +34,8 @@ crm/
   companies/schemas.py      请求体校验
 migrations/versions/20261213_0001_crm_change_log.py
                             建表 + 索引 + 只追加触发器 + 权限收口
-tests/                      64 条 pytest（真实 PostgreSQL 16 + Alembic 迁移建库）
-scripts/run_evidence.ps1    一键重跑三份证据
+tests/                      70 条 pytest（真实 PostgreSQL 16 + Alembic 迁移建库）
+scripts/run_evidence.ps1    一键重跑三份主证据（pytest / 迁移 / HTTP）
 scripts/demo_http.py        真实 uvicorn 的 HTTP 演示
 scripts/inspect_schema.py   打印迁移产物（列/索引/触发器/CHECK/ACL）
 scripts/harden_append_only.sql  DBA 收口应用角色权限的脚本
@@ -73,6 +73,8 @@ curl -H "X-User-Id: 11111111-1111-4111-8111-111111111111" \
 ## 测试
 
 ```bash
+# 测试库与开发库分开；首次执行需创建，pytest 会清空这个库。
+docker compose exec postgres createdb -U postgres clawhunt_2878
 export DATABASE_URL="postgresql+psycopg://postgres@127.0.0.1:5541/clawhunt_2878"
 python -m pytest -v
 ```
@@ -82,10 +84,16 @@ python -m pytest -v
 CHECK、索引都在被测范围内。测试库会被清空，别指向有数据的库。
 
 跑完看 `evidence/pytest.log`（原始输出）与 `evidence/migration_cycle.log`（迁移三步）。
-重新生成全部证据：
+重新生成三份主证据（pytest / 迁移 / HTTP）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_evidence.ps1
+```
+
+应用角色 ACL 证据单独生成（见 `evidence/append_only_acl.log`）：
+
+```bash
+psql "$DATABASE_URL" -f scripts/harden_append_only.sql
 ```
 
 ## 写入函数
@@ -116,7 +124,8 @@ record_change(
   的字段差异通常为空对象 `{}`，事件本身由 `action` + `reason` + `operation_id` 表达。
 - **租户定位**：`org_id` 从 before/after 快照取，缺失直接 422；`site_id` 可空。
 - **请求链路**：`actor.request_id` 优先，其次取当前 HTTP 请求的 `request_id`（中间件生成或透传
-  `X-Request-Id`），同一请求写下的历史行可据此串起来。
+  `X-Request-Id`），同一请求写下的历史行可据此串起来。`request_id` 超过 64 字符会截断到 64，
+  避免超过 `crm_change_log.request_id` 列宽导致写接口 500。
 
 ### 新增/调整对象的跟踪字段
 
@@ -190,13 +199,14 @@ CHECK 约束同时把 `object_type / action / actor_type` 的取值锁死在枚�
       "created_at": "2026-12-13T13:41:58.245985+00:00"
     }
   ],
-  "next_cursor": "eyJ...",
+  "next_cursor": "WyJ...",
   "has_more": true
 }
 ```
 
 错误码：401 `UNAUTHENTICATED`（缺 `X-User-Id`）、403 `FORBIDDEN`（缺 `crm.company.read`）、
-404 `NOT_FOUND`（不存在或跨租户）、422 `VALIDATION_ERROR` / `CURSOR_INVALID` /
+404 `NOT_FOUND`（不存在或跨租户）、409 `INVALID_STATE`（删除/恢复/合并的状态冲突）、
+422 `VALIDATION_ERROR` / `CURSOR_INVALID` /
 `IDENTITY_ORG_REQUIRED`（缺 `X-Org-Id` 数据范围）、500 `INTERNAL_ERROR`（未预期异常，仍走统一信封）。
 
 数据范围是硬要求：企业接口（读和写）没有 `X-Org-Id` 一律 422 `IDENTITY_ORG_REQUIRED`，
@@ -208,7 +218,9 @@ CHECK 约束同时把 `object_type / action / actor_type` 的取值锁死在枚�
 企业写接口（同样逐笔写历史）：`POST /api/crm/companies`、`PATCH /api/crm/companies/{id}`、
 `DELETE /api/crm/companies/{id}`、`POST /api/crm/companies/{id}/restore`、
 `POST /api/crm/companies/{id}/status`、`POST /api/crm/companies/{id}/merge`（body 里给 `target_company_id`）。
-写操作需要 `crm.company.write`，且必须带 `X-Org-Id`。
+写操作需要 `crm.company.write`，且必须带 `X-Org-Id`。状态约束：已并入其他企业的企业不能
+`restore`（`INVALID_STATE` 409）；已删除企业不能作为 `merge` 源；已删除或已并入的企业不能作为
+`merge` 目标。
 
 ## 对接点
 

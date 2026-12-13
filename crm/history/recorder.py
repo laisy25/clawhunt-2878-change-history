@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from app.core.context import current_request_id
+from app.core.context import current_request_id, normalize_request_id
 from app.core.envelope import AppError
 from crm.models.change_log import ChangeLog
 from crm.models.enums import Action, ActorType
@@ -112,7 +112,7 @@ def record_change(
         return None
 
     org_id, site_id = _org_and_site(before_map, after_map)
-    request_id = actor_obj.request_id or current_request_id()
+    request_id = normalize_request_id(actor_obj.request_id or current_request_id())
     reason_text = reason.strip() if isinstance(reason, str) and reason.strip() else None
 
     row = ChangeLog(

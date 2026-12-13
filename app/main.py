@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.context import request_id_ctx
+from app.core.context import normalize_request_id, request_id_ctx
 from app.core.envelope import AppError, ok
 from app.core.settings import app_env
 from crm.companies.api import router as companies_router
@@ -28,7 +28,7 @@ def _jsonable_errors(errors: list[dict]) -> list[dict]:
 
 @app.middleware("http")
 async def request_id_middleware(request: Request, call_next):
-    request_id = (request.headers.get("X-Request-Id") or "").strip() or uuid.uuid4().hex
+    request_id = normalize_request_id(request.headers.get("X-Request-Id")) or uuid.uuid4().hex
     request.state.request_id = request_id
     token = request_id_ctx.set(request_id)
     try:

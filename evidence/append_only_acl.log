@@ -1,8 +1,10 @@
-# 应用角色权限收口脚本实跑（scripts/harden_append_only.sql)
-# 时间: 2026-12-13T22:09:14.8733570+08:00
-# 数据库: postgresql+psycopg://postgres@127.0.0.1:5459/rv2878a
+# 应用角色权限收口 + 低权角色登录/拦截实跑（第二轮复核重跑）
+# 时间: 2026-12-13T22:49:03.1171422+08:00
+# 数据库: postgresql://postgres@127.0.0.1:5478/rv2878b_evidence
 # 命令: psql -v ON_ERROR_STOP=1 -f scripts/harden_append_only.sql
+
 DO
+ALTER ROLE
 GRANT
 GRANT
 REVOKE
@@ -14,3 +16,12 @@ REVOKE
 (1 row)
 
 EXITCODE=0
+
+# 应用角色登录检查: psql -U crm_app -Atc 'select current_user, current_database()'
+crm_app|rv2878b_evidence
+EXITCODE=0
+
+# 应用角色 UPDATE（应被 ACL 拒绝，sqlstate 42501）
+ERROR:  42501: permission denied for table crm_change_log
+LOCATION:  aclcheck_error, aclchk.c:2809
+EXITCODE=1

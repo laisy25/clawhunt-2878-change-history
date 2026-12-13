@@ -1,22 +1,22 @@
 ﻿# Alembic 迁移三步实跑（由 scripts/run_evidence.ps1 生成）
-时间: 2026-12-13T22:08:34.0870234+08:00
-数据库: postgresql+psycopg://postgres@127.0.0.1:5459/rv2878a
-解释器: C:\tmp\rv2878\repo\.venv\Scripts\python.exe
+时间: 2026-12-13T22:47:49.3801911+08:00
+数据库: postgresql+psycopg://postgres@127.0.0.1:5478/rv2878b_evidence
+解释器: C:\tmp\rv2878b\repo\.venv\Scripts\python.exe
 # 步骤：归零 -> upgrade head -> 结构快照 -> downgrade base -> 结构快照 -> upgrade head -> 结构快照
 
 
 ### 0) 归零 alembic downgrade base
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic downgrade base
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic downgrade base
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running downgrade 20261213_0001 -> , crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
 EXITCODE=0
 
 ### 0) 归零后的结构快照（crm_change_log 应为不存在）
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
 == 连接 ==
 PostgreSQL 16.2
-当前数据库: rv2878a
+当前数据库: rv2878b_evidence
 当前账号: postgres
 alembic_version: (空)
 
@@ -30,17 +30,17 @@ alembic_version: (空)
 EXITCODE=0
 
 ### 1) alembic upgrade head
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic upgrade head
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic upgrade head
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
 EXITCODE=0
 
 ### 1) upgrade 后的结构快照（列/索引/触发器/CHECK）
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
 == 连接 ==
 PostgreSQL 16.2
-当前数据库: rv2878a
+当前数据库: rv2878b_evidence
 当前账号: postgres
 alembic_version: 20261213_0001
 
@@ -80,17 +80,17 @@ CHECK 约束: ck_crm_change_log_action, ck_crm_change_log_actor_type, ck_crm_cha
 EXITCODE=0
 
 ### 2) alembic downgrade base
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic downgrade base
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic downgrade base
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running downgrade 20261213_0001 -> , crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
 EXITCODE=0
 
 ### 2) downgrade 后的结构快照（应为不存在）
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
 == 连接 ==
 PostgreSQL 16.2
-当前数据库: rv2878a
+当前数据库: rv2878b_evidence
 当前账号: postgres
 alembic_version: (空)
 
@@ -104,17 +104,17 @@ alembic_version: (空)
 EXITCODE=0
 
 ### 3) 再次 alembic upgrade head
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic upgrade head
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic upgrade head
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, crm_change_log（通用变更历史，只追加）+ crm_company（企业对象最小主档）
 EXITCODE=0
 
 ### 3) 再次 upgrade 后的结构快照
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" scripts/inspect_schema.py
 == 连接 ==
 PostgreSQL 16.2
-当前数据库: rv2878a
+当前数据库: rv2878b_evidence
 当前账号: postgres
 alembic_version: 20261213_0001
 
@@ -154,13 +154,13 @@ CHECK 约束: ck_crm_change_log_action, ck_crm_change_log_actor_type, ck_crm_cha
 EXITCODE=0
 
 ### 4) alembic current
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic current
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic current
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 20261213_0001 (head)
 EXITCODE=0
 
 ### 4) alembic heads
-命令: "C:\tmp\rv2878\repo\.venv\Scripts\python.exe" -m alembic heads
+命令: "C:\tmp\rv2878b\repo\.venv\Scripts\python.exe" -m alembic heads
 20261213_0001 (head)
 EXITCODE=0

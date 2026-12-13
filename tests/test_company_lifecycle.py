@@ -129,6 +129,55 @@ def test_request_id_is_stored_for_traceability(session, org_id, user_id) -> None
     assert history_rows(session, action=Action.CREATE.value)[0].request_id == "req-trace-42"
 
 
+def test_restore_rejects_merged_source(session, org_id, user_id) -> None:
+    """merge 用 deleted_at 表达删除；恢复会把 merged_into_id 留在主档上，必须 409。"""
+    from app.core.envelope import AppError
+
+    source, actor = _create(session, org_id, user_id, name="被并后不可恢复")
+    target, _ = _create(session, org_id, user_id, name="存续目标")
+    merge_company(session, source=source, target=target, principal=actor)
+    session.commit()
+
+    try:
+        restore_company(session, company=source, principal=actor)
+    except AppError as exc:
+        assert exc.code == "INVALID_STATE" and exc.status_code == 409
+    else:  # pragma: no cover
+        raise AssertionError("已并入的企业不能恢复")
+
+    assert source.merged_into_id == target.id
+    assert source.deleted_at is not None
+
+
+def test_merge_rejects_deleted_source(session, org_id, user_id) -> None:
+    from app.core.envelope import AppError
+
+    source, actor = _create(session, org_id, user_id, name="已删除源企业")
+    target, _ = _create(session, org_id, user_id, name="合并目标企业")
+    delete_company(session, company=source, principal=actor, reason="先删除")
+    session.commit()
+
+    try:
+        merge_company(session, source=source, target=target, principal=actor)
+    except AppError as exc:
+        assert exc.code == "INVALID_STATE" and exc.status_code == 409
+    else:  # pragma: no cover
+        raise AssertionError("已删除企业不能作为合并源")
+
+    assert source.merged_into_id is None
+
+
+def test_long_request_id_is_capped_at_column_width(session, org_id, user_id) -> None:
+    """直调写入函数时也不能把超长 request_id 写进 varchar(64)。"""
+    actor = principal(org_id, user_id, request_id="x" * 120)
+    company = create_company(session, principal=actor, payload={"name": "长链路直调企业"})
+    session.commit()
+
+    row = history_rows(session, action="create")[0]
+    assert row.request_id == "x" * 64
+    assert row.object_id == company.id
+
+
 def test_all_eight_object_types_are_registered() -> None:
     from crm.history.registry import registry
 
