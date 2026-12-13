@@ -57,10 +57,13 @@ def company_to_dict(company: Company) -> dict[str, Any]:
 
 
 def _load_company(session: Session, company_id: uuid.UUID, principal: Principal) -> Company:
+    if principal.org_id is None:
+        # 数据范围缺失时必须失败关闭：放行等于「全租户可读」。
+        raise AppError("IDENTITY_ORG_REQUIRED", "企业接口必须携带 X-Org-Id 数据范围", 422)
     company = session.get(Company, company_id)
     if company is None:
         raise AppError("NOT_FOUND", "企业不存在", 404)
-    if principal.org_id is not None and company.org_id != principal.org_id:
+    if company.org_id != principal.org_id:
         # 跨租户一律按不存在处理，不泄露其他组织的数据是否存在。
         raise AppError("NOT_FOUND", "企业不存在", 404)
     return company

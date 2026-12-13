@@ -34,7 +34,7 @@ crm/
   companies/schemas.py      请求体校验
 migrations/versions/20261213_0001_crm_change_log.py
                             建表 + 索引 + 只追加触发器 + 权限收口
-tests/                      56 条 pytest（真实 PostgreSQL 16 + Alembic 迁移建库）
+tests/                      64 条 pytest（真实 PostgreSQL 16 + Alembic 迁移建库）
 scripts/run_evidence.ps1    一键重跑三份证据
 scripts/demo_http.py        真实 uvicorn 的 HTTP 演示
 scripts/inspect_schema.py   打印迁移产物（列/索引/触发器/CHECK/ACL）
@@ -196,7 +196,14 @@ CHECK 约束同时把 `object_type / action / actor_type` 的取值锁死在枚�
 ```
 
 错误码：401 `UNAUTHENTICATED`（缺 `X-User-Id`）、403 `FORBIDDEN`（缺 `crm.company.read`）、
-404 `NOT_FOUND`（不存在或跨租户）、422 `VALIDATION_ERROR` / `CURSOR_INVALID`。
+404 `NOT_FOUND`（不存在或跨租户）、422 `VALIDATION_ERROR` / `CURSOR_INVALID` /
+`IDENTITY_ORG_REQUIRED`（缺 `X-Org-Id` 数据范围）、500 `INTERNAL_ERROR`（未预期异常，仍走统一信封）。
+
+数据范围是硬要求：企业接口（读和写）没有 `X-Org-Id` 一律 422 `IDENTITY_ORG_REQUIRED`，
+不会因为「没带组织」就退化成全租户可读；带了别的组织则一律 404，不泄露存在性。
+
+更新接口（`PATCH`）对 `name / lifecycle_status` 显式传 `null` 会在请求校验阶段返回 422，
+不会等到写库时抛 `IntegrityError` 变成 500。
 
 企业写接口（同样逐笔写历史）：`POST /api/crm/companies`、`PATCH /api/crm/companies/{id}`、
 `DELETE /api/crm/companies/{id}`、`POST /api/crm/companies/{id}/restore`、

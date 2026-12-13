@@ -1,6 +1,7 @@
 """应用入口：统一信封、请求 id 中间件、健康检查与 CRM 路由。"""
 from __future__ import annotations
 
+import json
 import uuid
 
 from fastapi import FastAPI, Request
@@ -14,6 +15,15 @@ from app.core.settings import app_env
 from crm.companies.api import router as companies_router
 
 app = FastAPI(title="CRM 变更历史服务", version="0.1.0")
+
+
+def _jsonable_errors(errors: list[dict]) -> list[dict]:
+    """把 pydantic 的 errors() 转成可 JSON 序列化的结构。
+
+    pydantic v2 会把校验器里抛出的原始异常放进 ctx["error"]，直接塞进 JSONResponse
+    会让响应序列化失败（变成纯文本 500）。这里统一 default=str 兜住。
+    """
+    return json.loads(json.dumps(errors, default=str, ensure_ascii=False))
 
 
 @app.middleware("http")
@@ -41,7 +51,7 @@ async def validation_handler(_: Request, exc: RequestValidationError) -> JSONRes
         content={
             "success": False,
             "data": None,
-            "error": {"code": "VALIDATION_ERROR", "message": "参数校验失败", "details": exc.errors()},
+            "error": {"code": "VALIDATION_ERROR", "message": "参数校验失败", "details": _jsonable_errors(exc.errors())},
         },
     )
 
@@ -54,6 +64,19 @@ async def http_error_handler(_: Request, exc: StarletteHTTPException) -> JSONRes
     return JSONResponse(
         status_code=exc.status_code,
         content={"success": False, "data": None, "error": {"code": code, "message": str(exc.detail)}},
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_error_handler(_: Request, exc: Exception) -> JSONResponse:
+    """兜底：未预期异常也必须回统一信封，不能漏出纯文本 500。"""
+    return JSONResponse(
+        status_code=500,
+        content={
+            "success": False,
+            "data": None,
+            "error": {"code": "INTERNAL_ERROR", "message": "服务内部错误"},
+        },
     )
 
 

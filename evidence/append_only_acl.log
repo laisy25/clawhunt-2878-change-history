@@ -1,4 +1,6 @@
-# 应用角色权限收口脚本实跑（scripts/harden_append_only.sql）
+# 应用角色权限收口脚本实跑（scripts/harden_append_only.sql)
+# 时间: 2026-12-13T22:09:14.8733570+08:00
+# 数据库: postgresql+psycopg://postgres@127.0.0.1:5459/rv2878a
 # 命令: psql -v ON_ERROR_STOP=1 -f scripts/harden_append_only.sql
 DO
 GRANT

@@ -75,6 +75,28 @@ def test_ac1_update_matching_zero_rows_is_still_rejected(session, org_id) -> Non
     session.rollback()
 
 
+def test_ac1_upsert_on_conflict_do_update_is_rejected(session, org_id) -> None:
+    """INSERT ... ON CONFLICT DO UPDATE 也不能成为改写历史的旁路。"""
+    _seed(session, org_id)
+    row = history_rows(session)[0]
+    session.commit()
+
+    with pytest.raises(DBAPIError) as info:
+        session.execute(
+            text(
+                "INSERT INTO crm_change_log "
+                "(id, org_id, object_type, object_id, action, changes, actor_type, reason) "
+                "VALUES (:id, :org, 'company', :oid, 'update', '{}'::jsonb, 'system', 'overwritten') "
+                "ON CONFLICT (id) DO UPDATE SET reason = EXCLUDED.reason"
+            ),
+            {"id": row.id, "org": row.org_id, "oid": row.object_id},
+        )
+
+    assert info.value.orig.sqlstate == "42501"
+    assert "append-only" in str(info.value.orig)
+    session.rollback()
+
+
 def test_ac1_app_role_has_no_update_delete_privilege(engine) -> None:
     """数据库层第二道防线：给应用角色只授 SELECT/INSERT，UPDATE/DELETE 在 ACL 就被拒。"""
     with engine.connect() as conn:
